@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Konstantin Stukov — Business Website
 
-## Getting Started
+Professional business website for a UAE-based sole professional freelancer. Built for Stripe business verification and payment link support.
 
-First, run the development server:
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## Deploy to Vercel
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npx vercel --yes
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Or connect the GitHub repo via the [Vercel Dashboard](https://vercel.com/new).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Custom Domain
 
-## Deploy on Vercel
+1. Add your domain in Vercel Dashboard → Settings → Domains
+2. Update `url` in `src/config/site.ts` with your domain
+3. Redeploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Configuration
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All business data lives in a single file: **`src/config/site.ts`**
+
+Edit this file to update business name, address, email, services, and legal text references.
+
+## Stripe Field Mapping
+
+When setting up Stripe, use these values:
+
+| Stripe Field | Value |
+|---|---|
+| Business website | `https://yourdomain.com` |
+| Privacy policy URL | `https://yourdomain.com/privacy` |
+| Terms of service URL | `https://yourdomain.com/terms` |
+| Customer support URL | `https://yourdomain.com/contact` |
+| Statement descriptor | `STUKOV` |
+| Public business name | `Konstantin Stukov` |
+
+## Tech Stack
+
+- [Next.js 16](https://nextjs.org/) (App Router)
+- TypeScript
+- Tailwind CSS v4
+- Hosted on Vercel
