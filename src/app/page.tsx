@@ -1,9 +1,30 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: siteConfig.businessName,
+  description: siteConfig.description,
+  url: siteConfig.url,
+  email: siteConfig.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: `${siteConfig.address.line1}, ${siteConfig.address.line2}`,
+    addressLocality: siteConfig.address.city,
+    addressCountry: "AE",
+  },
+  areaServed: "Worldwide",
+  priceRange: "$$",
+};
+
 export default function Home() {
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Hero */}
       <section className="bg-white py-20">
         <div className="mx-auto max-w-4xl px-6">
