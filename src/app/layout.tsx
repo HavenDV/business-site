@@ -24,6 +24,11 @@ export const metadata: Metadata = {
     siteName: siteConfig.businessName,
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.businessName} — ${siteConfig.tagline}`,
+    description: siteConfig.description,
+  },
 };
 
 export default function RootLayout({
