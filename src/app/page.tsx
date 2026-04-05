@@ -16,6 +16,18 @@ const jsonLd = {
   },
   areaServed: "Worldwide",
   priceRange: "$$",
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Software Development Services",
+    itemListElement: siteConfig.services.map((service) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: service.title,
+        description: service.description,
+      },
+    })),
+  },
 };
 
 export default function Home() {
