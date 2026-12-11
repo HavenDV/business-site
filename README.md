@@ -18,6 +18,14 @@ npm run build
 npm run start
 ```
 
+## Static Hosting (Advantage pilot)
+
+```bash
+ADVANTAGE_STATIC_EXPORT=1 npm run build
+```
+
+Deploy only the generated `out/` directory to a static host. No Node.js server is required after export. Serve `/` from `index.html`, extensionless routes (such as `/privacy`) from their `.html` files, and missing routes with `404.html` and HTTP 404. Preserve the canonical domain, robots and sitemap, and generated Open Graph image (serve the extensionless `opengraph-image` artifact as `image/png`). Metadata routes are generated at build time. The ordinary Next.js build remains available; the existing Vercel deployment is retained during the pilot.
+
 ## Deploy to Vercel
 
 ```bash
