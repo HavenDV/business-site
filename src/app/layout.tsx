@@ -12,6 +12,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  alternates: { canonical: "/" },
   title: {
     default: `${siteConfig.businessName} — ${siteConfig.tagline}`,
     template: `%s | ${siteConfig.businessName}`,

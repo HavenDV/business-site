@@ -12,7 +12,7 @@ export const siteConfig = {
   },
   email: "konstantin@stukov.dev",
   vatNote: "Not VAT registered in the UAE",
-  url: "https://business-site-neon.vercel.app",
+  url: "https://stukov.dev",
   github: "https://github.com/HavenDV",
   tagline: "Software Development Services",
   description:
